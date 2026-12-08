@@ -35,6 +35,21 @@ int main()
     sf::RenderWindow window(sf::VideoMode({ 800, 600 }), "GEC Start Project");
     sf::View cameraView(window.getDefaultView());
 
+    // Sets the dinosaurs origin point to near the centre of its body.
+    sf::Vector2f dinosaurOrigin = { 220, 420 };
+
+    // This sets the offset of the collision box to fit around the dinosaurs actual body and not its sprite textures width and height.
+    sf::Vector2f dinosaurBodyOffset{ 130, 40 };
+
+    sf::RectangleShape dinosaurCollisionOutline({ 120, 190 });
+    sf::Vector2f dinosaurCollision({ 120, 190 });
+    dinosaurCollisionOutline.setFillColor(sf::Color::Transparent);
+    dinosaurCollisionOutline.setOutlineColor(sf::Color::Yellow);
+    dinosaurCollisionOutline.setOutlineThickness({ 1 });
+
+    // Sets the default position of the dinosaur, this anchors the origin.
+    sf::Vector2f dinosaurPosition = { 200, 520 };
+
     // World System creation, adding the 3 test obstacles.
     WorldSystem worldSystem;
 
@@ -47,10 +62,7 @@ int main()
     // Creates the Graphics system, supplying it with the created window,
     GraphicsSystem graphicsSystem(window);
 
-    EntityClass entityClass;
-
-    // Sets the default position of the dinosaur, this anchors the origin.
-    sf::Vector2f dinosaurPosition = entityClass.GetPosition();
+    EntityClass entityClass(dinosaurOrigin, dinosaurPosition, dinosaurBodyOffset, dinosaurCollision);
 
     // Creates the movement class supplying the entity classes y position.
     MovementClass movementClass(entityClass.GetPosition().y);
@@ -64,9 +76,6 @@ int main()
     
     // Clock required by ImGui
     sf::Clock uiDeltaClock;
-
-    // Sets the dinosaurs origin point to near the centre of its body.
-    sf::Vector2f dinosaurOrigin = { 220, 420 };
 
     // Stores the loaded textures for use, by the animation system.
     TextureManager textureManager;
@@ -150,14 +159,6 @@ int main()
     AnimationClass* currentAnimation = dinosaurAnimationCollection["idle"];
 
     bool previousSpaceBarState = false;
-
-    // This sets the offset of the collision box to fit around the dinosaurs actual body and not its sprite textures width and height.
-    sf::Vector2f dinosaurBodyOffset{ 130, 40 };
-
-    sf::RectangleShape dinosaurCollisionOutline({ 120, 190 });
-    dinosaurCollisionOutline.setFillColor(sf::Color::Transparent);
-    dinosaurCollisionOutline.setOutlineColor(sf::Color::Yellow);
-    dinosaurCollisionOutline.setOutlineThickness({ 1 });
   
     while (window.isOpen())
     {

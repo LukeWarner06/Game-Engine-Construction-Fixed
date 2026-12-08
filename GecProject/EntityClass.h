@@ -6,6 +6,9 @@
 class EntityClass
 {
 public:
+
+	EntityClass(sf::Vector2f initialEntityOrigin, sf::Vector2f initialEntityPosition, sf::Vector2f initialEntityBodyOffset, sf::Vector2f initialEntityCollision);
+
 	// Gets the current position of the entity.
 	sf::Vector2f GetPosition();
 
@@ -20,15 +23,15 @@ public:
 
 private:
 	// Sets the dinosaurs origin point to near the centre of its body.
-	sf::Vector2f dinosaurOrigin = { 220, 420 };
+	sf::Vector2f entityOrigin;
 
 	// Sets the default position of the dinosaur, this anchors the origin.
-	sf::Vector2f dinosaurPosition = { 200, 520 };
+	sf::Vector2f entityPosition;
 
 	// This sets the offset of the collision box to fit around the dinosaurs actual body and not its sprite textures width and height.
-	sf::Vector2f dinosaurBodyOffset{ 130, 40 };
+	sf::Vector2f entityBodyOffset;
 
 	// Creates a visible outline of the dinosaurs collision box, containing its position minus the origin plus the offset.
-	RectangleCollision dinosaurCollision{ { dinosaurPosition + (dinosaurBodyOffset - dinosaurOrigin) * 0.5f }, { 120, 190 } };
+	RectangleCollision entityCollision;
 };
 
