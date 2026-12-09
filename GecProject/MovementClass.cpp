@@ -2,7 +2,9 @@
 
 
 
-MovementClass::MovementClass(float dinosaurHeight)
+MovementClass::MovementClass(float dinosaurHeight, float jumpVerticalVelocity, float gravity, float movementSpeed) : m_jumpVerticalVelocity(jumpVerticalVelocity),
+																																																											  m_gravity(gravity),
+																																																											  m_MovementSpeed(movementSpeed)
 {
 	m_startingDinosaurY = dinosaurHeight;
 }
@@ -25,7 +27,7 @@ sf::Vector2f MovementClass::MovementUpdate(sf::Vector2f currentPosition, sf::Vec
 	if (direction.length() > 0)
 	{
 		direction = direction.normalized();
-		currentPosition += direction * m_dinosaurMovementSpeed * elapsedTime.asSeconds();
+		currentPosition += direction * m_MovementSpeed * elapsedTime.asSeconds();
 	}
 
 	if (!m_isGrounded)

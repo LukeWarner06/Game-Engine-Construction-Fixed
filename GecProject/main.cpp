@@ -65,7 +65,7 @@ int main()
     EntityClass entityClass(dinosaurOrigin, dinosaurPosition, dinosaurBodyOffset, dinosaurCollision);
 
     // Creates the movement class supplying the entity classes y position.
-    MovementClass movementClass(entityClass.GetPosition().y);
+    MovementClass movementClass(entityClass.GetPosition().y, -600.0f, 2000.0f, 150.0f);
 
     // Identifies the file paths for the four dinosaur animation sprite sheets.
     std::string dinosaurIdleFileLocation = "Data/Textures/Dinodaur/idle_combined.png";
