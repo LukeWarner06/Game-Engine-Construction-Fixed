@@ -234,7 +234,11 @@ int main()
             desiredAnimation = dinosaurAnimationCollection["run"];
         }
 
-        dinosaurPosition = worldSystem.ResolveCollision(previousDinosaurPosition, dinosaurPosition, entityClass);
+        bool collisionResult = false;
+
+        dinosaurPosition = worldSystem.ResolveCollision(previousDinosaurPosition, dinosaurPosition, entityClass, collisionResult);
+
+        movementClass.MovementStateUpdate(collisionResult);
 
         entityClass.SetPosition(dinosaurPosition);
 

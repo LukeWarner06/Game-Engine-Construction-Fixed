@@ -26,13 +26,16 @@ bool WorldSystem::ObstacleCollision(const EntityClass& entityReference) const
 	return false;
 }
 
-sf::Vector2f WorldSystem::ResolveCollision(sf::Vector2f previousDinosaurPosition, sf::Vector2f newDinosaurPosition, const EntityClass& entityReference) const
+sf::Vector2f WorldSystem::ResolveCollision(sf::Vector2f previousDinosaurPosition, sf::Vector2f newDinosaurPosition, const EntityClass& entityReference, bool& isGrounded) const
 {
 	float xMovement = newDinosaurPosition.x - previousDinosaurPosition.x;
 	float yMovement = newDinosaurPosition.y - previousDinosaurPosition.y;
 
 	float newTopBound = entityReference.GetCollider().GetTopEdge() + yMovement;
 	float newBottomBound = entityReference.GetCollider().GetBottomEdge() + yMovement;
+
+	float newLeftBound = entityReference.GetCollider().GetLeftEdge() + xMovement;
+	float newRightBound = entityReference.GetCollider().GetRightEdge() + xMovement;
 
 	for (const auto& obstacle : m_obstacleCollection)
 	{
@@ -42,6 +45,17 @@ sf::Vector2f WorldSystem::ResolveCollision(sf::Vector2f previousDinosaurPosition
 			{
 				float dinosaurOverlap = entityReference.GetCollider().GetRightEdge() + xMovement - obstacle.GetObstacleCollision().GetLeftEdge();
 				newDinosaurPosition.x = newDinosaurPosition.x - dinosaurOverlap;
+			}
+		}
+
+		if (newRightBound > obstacle.GetObstacleCollision().GetLeftEdge() && newLeftBound < obstacle.GetObstacleCollision().GetRightEdge())
+		{
+			if (entityReference.GetCollider().GetBottomEdge() <= obstacle.GetObstacleCollision().GetTopEdge() && newBottomBound >= obstacle.GetObstacleCollision().GetTopEdge())
+			{
+				float yOverlap = newBottomBound - obstacle.GetObstacleCollision().GetTopEdge();
+
+				newDinosaurPosition.y -= yOverlap;
+				isGrounded = true;
 			}
 		}
 	}

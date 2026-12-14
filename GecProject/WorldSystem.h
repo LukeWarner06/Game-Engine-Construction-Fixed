@@ -18,7 +18,7 @@ public:
 	bool ObstacleCollision(const EntityClass& entityReference) const;
 
 	// Resolves any collision between entities and obstacles, this is used before setting the new position of the entity moving to check whether it is colliding with something.
-	sf::Vector2f ResolveCollision(sf::Vector2f previousDinosaurPosition, sf::Vector2f newDinosaurPosition, const EntityClass& entityReference) const;
+	sf::Vector2f ResolveCollision(sf::Vector2f previousDinosaurPosition, sf::Vector2f newDinosaurPosition, const EntityClass& entityReference, bool& isGrounded) const;
 
 private:
 	// Collection of obstacle stored in a vector.

@@ -13,6 +13,8 @@ public:
 
     bool GetGroundedState();
 
+    void MovementStateUpdate(bool hasLanded);
+
 private:
 	sf::Vector2f m_dinosaurPosition = { 400, 450 };
 

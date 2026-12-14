@@ -51,4 +51,14 @@ bool MovementClass::GetGroundedState()
 	return m_isGrounded;
 }
 
+void MovementClass::MovementStateUpdate(bool hasLanded)
+{
+	m_isGrounded = hasLanded;
+
+	if (m_isGrounded)
+	{
+		m_currentVerticalVelocity = m_groundedVerticalVelocity;
+	}
+}
+
 
