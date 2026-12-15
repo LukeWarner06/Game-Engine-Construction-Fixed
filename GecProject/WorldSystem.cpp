@@ -46,6 +46,12 @@ sf::Vector2f WorldSystem::ResolveCollision(sf::Vector2f previousDinosaurPosition
 				float dinosaurOverlap = entityReference.GetCollider().GetRightEdge() + xMovement - obstacle.GetObstacleCollision().GetLeftEdge();
 				newDinosaurPosition.x = newDinosaurPosition.x - dinosaurOverlap;
 			}
+
+			if (xMovement < 0 && entityReference.GetCollider().GetLeftEdge() >= obstacle.GetObstacleCollision().GetRightEdge() && entityReference.GetCollider().GetLeftEdge() + xMovement < obstacle.GetObstacleCollision().GetRightEdge())
+			{
+				float dinosaurOverlap = entityReference.GetCollider().GetLeftEdge() + xMovement - obstacle.GetObstacleCollision().GetRightEdge();
+				newDinosaurPosition.x = newDinosaurPosition.x - dinosaurOverlap;
+			}
 		}
 
 		if (newRightBound > obstacle.GetObstacleCollision().GetLeftEdge() && newLeftBound < obstacle.GetObstacleCollision().GetRightEdge())
