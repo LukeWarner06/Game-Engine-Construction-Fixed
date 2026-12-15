@@ -41,8 +41,8 @@ int main()
     // This sets the offset of the collision box to fit around the dinosaurs actual body and not its sprite textures width and height.
     sf::Vector2f dinosaurBodyOffset{ 130, 40 };
 
-    sf::RectangleShape dinosaurCollisionOutline({ 120, 190 });
-    sf::Vector2f dinosaurCollision({ 120, 190 });
+    sf::RectangleShape dinosaurCollisionOutline({ 87, 190 });
+    sf::Vector2f dinosaurCollision({ 87, 190 });
     dinosaurCollisionOutline.setFillColor(sf::Color::Transparent);
     dinosaurCollisionOutline.setOutlineColor(sf::Color::Yellow);
     dinosaurCollisionOutline.setOutlineThickness({ 1 });
@@ -54,7 +54,7 @@ int main()
     WorldSystem worldSystem;
 
     worldSystem.AddObstacle({ 350, 450 }, { 80, 120 });
-    //worldSystem.AddObstacle({ 500, 350 }, { 50, 80 });
+    worldSystem.AddObstacle({ 500, 400 }, { 50, 40 });
     //worldSystem.AddObstacle({ 700, 300 }, { 60, 100 });
 
     worldSystem.AddObstacle({ 0, 520 }, { 2400, 80 });
@@ -159,6 +159,8 @@ int main()
     AnimationClass* currentAnimation = dinosaurAnimationCollection["idle"];
 
     bool previousSpaceBarState = false;
+
+    int previousFacingState = 1;
   
     while (window.isOpen())
     {
@@ -200,9 +202,15 @@ int main()
         {
             direction.x++;
         }
+
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
         {
             direction.x--;
+        }
+
+        if (direction.length() > 0)
+        {
+            previousFacingState = direction.x;
         }
         
         bool currentSpaceBarState = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space);
@@ -283,6 +291,7 @@ int main()
 
         // Active sprite receives the shared position.
         currentAnimation->SetPosition(entityClass.GetPosition());
+        currentAnimation->SetScale(sf::Vector2f( previousFacingState * 0.5f, 0.5f ));
        
         // Draws the obstacle, the current animation and then the collision outline, in that order to ensure no rendering issues.
         worldSystem.DrawObstacles(graphicsSystem);
