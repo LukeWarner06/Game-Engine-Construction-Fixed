@@ -29,6 +29,7 @@ bool WorldSystem::ObstacleCollision(const EntityClass& entityReference) const
 sf::Vector2f WorldSystem::ResolveCollision(sf::Vector2f previousDinosaurPosition, sf::Vector2f newDinosaurPosition, const EntityClass& entityReference, bool& isGrounded) const
 {
 	float xMovement = newDinosaurPosition.x - previousDinosaurPosition.x;
+	const float xMovementAllowance = 0.01f;
 	float yMovement = newDinosaurPosition.y - previousDinosaurPosition.y;
 
 	float newTopBound = entityReference.GetCollider().GetTopEdge() + yMovement;
@@ -41,13 +42,13 @@ sf::Vector2f WorldSystem::ResolveCollision(sf::Vector2f previousDinosaurPosition
 	{
 		if (newBottomBound > obstacle.GetObstacleCollision().GetTopEdge() && newTopBound < obstacle.GetObstacleCollision().GetBottomEdge())
 		{
-			if (xMovement > 0 && entityReference.GetCollider().GetRightEdge() <= obstacle.GetObstacleCollision().GetLeftEdge() && entityReference.GetCollider().GetRightEdge() + xMovement > obstacle.GetObstacleCollision().GetLeftEdge())
+			if (xMovement > 0 && entityReference.GetCollider().GetRightEdge() <= obstacle.GetObstacleCollision().GetLeftEdge() + xMovementAllowance && entityReference.GetCollider().GetRightEdge() + xMovement > obstacle.GetObstacleCollision().GetLeftEdge())
 			{
 				float dinosaurOverlap = entityReference.GetCollider().GetRightEdge() + xMovement - obstacle.GetObstacleCollision().GetLeftEdge();
 				newDinosaurPosition.x = newDinosaurPosition.x - dinosaurOverlap;
 			}
 
-			if (xMovement < 0 && entityReference.GetCollider().GetLeftEdge() >= obstacle.GetObstacleCollision().GetRightEdge() && entityReference.GetCollider().GetLeftEdge() + xMovement < obstacle.GetObstacleCollision().GetRightEdge())
+			if (xMovement < 0 && entityReference.GetCollider().GetLeftEdge() >= obstacle.GetObstacleCollision().GetRightEdge() - xMovementAllowance && entityReference.GetCollider().GetLeftEdge() + xMovement < obstacle.GetObstacleCollision().GetRightEdge())
 			{
 				float dinosaurOverlap = entityReference.GetCollider().GetLeftEdge() + xMovement - obstacle.GetObstacleCollision().GetRightEdge();
 				newDinosaurPosition.x = newDinosaurPosition.x - dinosaurOverlap;

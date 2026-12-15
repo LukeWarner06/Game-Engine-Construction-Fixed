@@ -54,7 +54,7 @@ int main()
     WorldSystem worldSystem;
 
     worldSystem.AddObstacle({ 350, 450 }, { 80, 120 });
-    worldSystem.AddObstacle({ 500, 400 }, { 50, 40 });
+    worldSystem.AddObstacle({ 550, 400 }, { 120, 40 });
     //worldSystem.AddObstacle({ 700, 300 }, { 60, 100 });
 
     worldSystem.AddObstacle({ 0, 520 }, { 2400, 80 });
@@ -160,7 +160,7 @@ int main()
 
     bool previousSpaceBarState = false;
 
-    int previousFacingState = 1;
+    float previousFacingState = 1;
   
     while (window.isOpen())
     {
