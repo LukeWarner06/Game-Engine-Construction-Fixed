@@ -35,6 +35,8 @@ int main()
     sf::RenderWindow window(sf::VideoMode({ 800, 600 }), "GEC Start Project");
     sf::View cameraView(window.getDefaultView());
 
+    //window.setFramerateLimit(10);
+
     // Sets the dinosaurs origin point to near the centre of its body.
     sf::Vector2f dinosaurOrigin = { 220, 420 };
 
@@ -158,6 +160,9 @@ int main()
     // A pointer to identify which animation is currently being updated and rendered on the window.
     AnimationClass* currentAnimation = dinosaurAnimationCollection["idle"];
 
+   const sf::Time movementStep{ sf::seconds(1.0f / 120.f)};
+   sf::Time movementTimer{};
+
     bool previousSpaceBarState = false;
 
     float previousFacingState = 1;
@@ -194,6 +199,7 @@ int main()
 
         // Elapsed time 
         sf::Time dt = uiDeltaClock.restart();
+        movementTimer += dt;
 
         AnimationClass* desiredAnimation = dinosaurAnimationCollection["idle"];
 
@@ -231,24 +237,28 @@ int main()
         
         // Sets the dinosaurs animation to idle or run based on whether it is moving or not, this has a guard to check for zero direction. It also normalises the speed for diagonal movement to not end up faster than regular 1 directional movement. 
         // Uses time based movement.
+        while (movementTimer >= movementStep)
+        {
+            movementTimer -= movementStep;
 
-        sf::Vector2f previousDinosaurPosition = dinosaurPosition;
+            sf::Vector2f previousDinosaurPosition = dinosaurPosition;
 
-        dinosaurPosition = movementClass.MovementUpdate(dinosaurPosition, direction, dt);
-        dinosaurPosition.x = std::clamp(dinosaurPosition.x, 45.f, 2325.f);
+            dinosaurPosition = movementClass.MovementUpdate(dinosaurPosition, direction, movementStep);
+            dinosaurPosition.x = std::clamp(dinosaurPosition.x, 45.f, 2325.f);
+
+            bool collisionResult = false;
+
+            dinosaurPosition = worldSystem.ResolveCollision(previousDinosaurPosition, dinosaurPosition, entityClass, collisionResult);
+
+            movementClass.MovementStateUpdate(collisionResult);
+
+            entityClass.SetPosition(dinosaurPosition);
+        }
 
         if (movementClass.GetGroundedState() && direction.length() > 0)
         {
             desiredAnimation = dinosaurAnimationCollection["run"];
         }
-
-        bool collisionResult = false;
-
-        dinosaurPosition = worldSystem.ResolveCollision(previousDinosaurPosition, dinosaurPosition, entityClass, collisionResult);
-
-        movementClass.MovementStateUpdate(collisionResult);
-
-        entityClass.SetPosition(dinosaurPosition);
 
         if (currentAnimation == dinosaurAnimationCollection["idle"] || currentAnimation == dinosaurAnimationCollection["run"] || currentAnimation == dinosaurAnimationCollection["jump"])
         {
