@@ -35,8 +35,6 @@ int main()
     sf::RenderWindow window(sf::VideoMode({ 800, 600 }), "GEC Start Project");
     sf::View cameraView(window.getDefaultView());
 
-    //window.setFramerateLimit(10);
-
     // Sets the dinosaurs origin point to near the centre of its body.
     sf::Vector2f dinosaurOrigin = { 220, 420 };
 
@@ -162,6 +160,7 @@ int main()
 
    const sf::Time movementStep{ sf::seconds(1.0f / 120.f)};
    sf::Time movementTimer{};
+   const sf::Time movementLimit{ sf::seconds(0.1f) };
 
     bool previousSpaceBarState = false;
 
@@ -199,7 +198,7 @@ int main()
 
         // Elapsed time 
         sf::Time dt = uiDeltaClock.restart();
-        movementTimer += dt;
+        movementTimer += std::min(dt, movementLimit);
 
         AnimationClass* desiredAnimation = dinosaurAnimationCollection["idle"];
 
