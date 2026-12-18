@@ -15,7 +15,7 @@ AnimationClass::AnimationClass(sf::Texture* texture, int width, int height, Spri
 		sf::Vector2u textureXY = m_texture->getSize();
 
 		// Frame dimensions are compared against the textures actual size in order to prevent frames from extending beyond the texture image.
-		if (width > textureXY.x || height > textureXY.y)
+		if (static_cast<unsigned int>(width) > textureXY.x || static_cast<unsigned int>(height) > textureXY.y)
 		{
 			return;
 		}
